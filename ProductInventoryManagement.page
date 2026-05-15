@@ -1,0 +1,29 @@
+<apex:page controller="ProductInventoryController">
+    <apex:form>
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Product Inventory Management System">
+
+            <!-- Add Product Section -->
+            <apex:pageBlockSection title="Add New Product" columns="1">
+                <apex:inputField value="{!prod.Product_Name__c}"/>
+                <apex:inputField value="{!prod.Serial_No__c}"/>
+                <apex:inputField value="{!prod.Manufacture_Date__c}"/>
+                <apex:inputField value="{!prod.Expiry_Date__c}"/>
+                <apex:commandButton action="{!saveProduct}" value="Add Product" reRender="prodTable"/>
+            </apex:pageBlockSection>
+
+            <!-- View Products Section -->
+            <apex:pageBlockSection title="All Products" columns="1" id="prodTable">
+                <apex:pageBlockTable value="{!prodList}" var="p">
+                    <apex:column value="{!p.Name}" headerValue="Product ID"/>
+                    <apex:column value="{!p.Product_Name__c}" headerValue="Product Name"/>
+                    <apex:column value="{!p.Serial_No__c}" headerValue="Serial No"/>
+                    <apex:column value="{!p.Manufacture_Date__c}" headerValue="Manufacture Date"/>
+                    <apex:column value="{!p.Expiry_Date__c}" headerValue="Expiry Date"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
